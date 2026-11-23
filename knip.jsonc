@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6.42.1/schema-jsonc.json",
+  // Framework/test/config plugins discover their real entry points. Do not make
+  // all source files entry points: doing so hides unused source and exports.
+  "project": [
+    "**/*.{js,jsx,ts,tsx,cjs,mjs,cts,mts,css}!",
+    "!**/{__tests__,__mocks__,__fixtures__,fixtures,mocks,test-utils,test,tests,e2e}/**!",
+    "!**/*.{test,spec,mock,fixture}.{js,jsx,ts,tsx,cjs,mjs,cts,mts}!",
+    "!artifacts/**"
+  ],
+  "treatConfigHintsAsErrors": true,
+  "treatTagHintsAsErrors": true,
+  // Next.js consumes special exports (metadata, generateStaticParams, etc.)
+  // implicitly. Keep its entry-export handling; normal modules are still checked.
+  "includeEntryExports": false,
+  // CSS @import is consumed by the Tailwind build step, not a runtime package
+  // dependency. This exact exception applies only to production mode. Normal
+  // Knip still checks Tailwind usage; dependency-cruiser rejects runtime JS/TS
+  // imports of devDependencies, including Tailwind.
+  "ignoreDependencies": ["tailwindcss!"]
+}

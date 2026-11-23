@@ -1,0 +1,20 @@
+strictDepBuilds: true
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+strictPeerDependencies: true
+engineStrict: true
+saveExact: true
+verifyDepsBeforeRun: error
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+blockExoticSubdeps: true
+trustLockfile: false
+# eslint-config-next adapts these rules for ESLint 10; their published peer
+# declarations lag behind. Limit corrections to the verified exact versions.
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-react@7.37.5>eslint": "10.15.0"
+    "eslint-plugin-import@2.32.0>eslint": "10.15.0"
+    "eslint-plugin-jsx-a11y@6.10.2>eslint": "10.15.0"

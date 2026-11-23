@@ -1,0 +1,14 @@
+title = "GitHub Repository Search secret detection"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated dependencies, build output, and Git's binary object database"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.next/''',
+  '''(^|/)\.git/''',
+  '''(^|/)playwright-report/''',
+  '''(^|/)test-results/''',
+]
