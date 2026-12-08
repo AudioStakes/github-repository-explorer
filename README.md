@@ -2,6 +2,8 @@
 
 GitHubの公開リポジトリを検索し、検索結果から詳細情報や所有者ごとのリポジトリ一覧を閲覧できるWebアプリです。
 
+[公開デモ](https://github-repository-explorer-lac.vercel.app/)
+
 ## 目次
 
 - [1. アプリ概要](#1-アプリ概要)
